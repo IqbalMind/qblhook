@@ -8,16 +8,11 @@ final class ApiController
 {
     public static function handle(string $method, array $segments): never
     {
-        if (isset($_SERVER['HTTP_ORIGIN'])) {
-            header('Access-Control-Allow-Origin: ' . qbl_sanitize_header_value($_SERVER['HTTP_ORIGIN'], '*'));
-            header('Access-Control-Allow-Credentials: true');
-        } else {
-            header('Access-Control-Allow-Origin: *');
-        }
-        header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+        // Management API is strictly same-origin (no arbitrary Origin reflection or cross-origin credentials)
+        header('X-Content-Type-Options: nosniff');
 
         if ($method === 'OPTIONS') {
+            header('Allow: GET, POST, DELETE, OPTIONS');
             http_response_code(204);
             exit;
         }

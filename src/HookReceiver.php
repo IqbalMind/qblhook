@@ -8,9 +8,8 @@ final class HookReceiver
 {
     public static function handle(string $rawHookId, string $subpath): never
     {
-        // Universal CORS headers so browser fetch/XHR webhooks always succeed
-        $origin = $_SERVER['HTTP_ORIGIN'] ?? '*';
-        header('Access-Control-Allow-Origin: ' . qbl_sanitize_header_value($origin, '*'));
+        // Universal CORS headers so browser fetch/XHR webhooks always succeed without cache mismatch
+        header('Access-Control-Allow-Origin: *');
         header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS');
         $reqHeaders = $_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS'] ?? 'Content-Type, Authorization, X-Requested-With';
         header('Access-Control-Allow-Headers: ' . qbl_sanitize_header_value($reqHeaders, '*'));

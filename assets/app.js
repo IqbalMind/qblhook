@@ -462,7 +462,7 @@
         // Detail Sub-tabs
         function switchDetailSubTab(subTab) {
             activeDetailTab = subTab;
-            ['body', 'headers', 'query'].forEach((t) => {
+            ['body', 'headers', 'query', 'raw'].forEach((t) => {
                 document.getElementById(`detailSubPanel-${t}`)?.classList.toggle('hidden', t !== subTab);
             });
             document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
@@ -603,6 +603,14 @@
             } else {
                 qEmpty?.classList.remove('hidden');
                 qTable?.classList.add('hidden');
+            }
+
+            // Raw HTTP Summary
+            const rawEl = document.getElementById('rawHttpSummaryCode');
+            if (rawEl) {
+                const reqUri = req.full_uri || `/hook/${hookId}${req.subpath || ''}`;
+                const headerLines = Object.entries(headersObj).map(([k, v]) => `${k}: ${v}`).join('\n');
+                rawEl.textContent = `${req.method} ${reqUri} HTTP/1.1\n${headerLines}\n\n${req.body_raw || ''}`;
             }
         }
 

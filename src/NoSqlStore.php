@@ -81,15 +81,15 @@ final class NoSqlStore
 
         mkdir($reqDir, 0775, true);
 
-        $label = $this->sanitizeLabel((string) ($input['label'] ?? ''));
+        $label = $this->sanitizeLabel($this->coerceString($input['label'] ?? ''));
         $maxDaily = $this->clampDailyLimit($input['max_daily'] ?? 100);
         $statusCode = $this->clampStatusCode($input['status_code'] ?? 200);
         $contentType = qbl_sanitize_header_value(
-            substr((string) ($input['content_type'] ?? 'application/json'), 0, 120),
+            substr($this->coerceString($input['content_type'] ?? 'application/json', 'application/json'), 0, 120),
             'application/json'
         );
         $body = array_key_exists('body', $input)
-            ? substr((string) $input['body'], 0, 32768)
+            ? substr($this->coerceBodyString($input['body']), 0, 32768)
             : '{"ok":true,"received_by":"QBLHook"}';
 
         $today = gmdate('Y-m-d');
@@ -175,7 +175,7 @@ final class NoSqlStore
             }
 
             if (array_key_exists('label', $input)) {
-                $meta['label'] = $this->sanitizeLabel((string) $input['label']);
+                $meta['label'] = $this->sanitizeLabel($this->coerceString($input['label']));
             }
             if (array_key_exists('max_daily', $input)) {
                 $meta['max_daily'] = $this->clampDailyLimit($input['max_daily']);
@@ -187,12 +187,12 @@ final class NoSqlStore
             }
             if (array_key_exists('content_type', $input)) {
                 $response['content_type'] = qbl_sanitize_header_value(
-                    substr((string) $input['content_type'], 0, 120),
+                    substr($this->coerceString($input['content_type'], 'application/json'), 0, 120),
                     'application/json'
                 );
             }
             if (array_key_exists('body', $input)) {
-                $response['body'] = substr((string) $input['body'], 0, 32768);
+                $response['body'] = substr($this->coerceBodyString($input['body']), 0, 32768);
             }
             $meta['response'] = $response;
 
@@ -355,8 +355,8 @@ final class NoSqlStore
             if (!is_array($doc)) {
                 continue;
             }
-            if ($afterMs !== null && (int) ($doc['timestamp_ms'] ?? 0) <= $afterMs) {
-                // Files are sorted newest-first by microsecond prefix; safe to stop early.
+            if ($afterMs !== null && (int) ($doc['timestamp_ms'] ?? 0) < $afterMs) {
+                // Strictly older than cursor (< $afterMs); same-ms items are returned and deduplicated by UUID on client.
                 break;
             }
             $results[] = $doc;
@@ -503,6 +503,32 @@ final class NoSqlStore
     {
         $clean = trim(preg_replace('/[\x00-\x1F\x7F]/u', '', $label) ?? '');
         return mb_substr($clean, 0, 80);
+    }
+
+    private function coerceString(mixed $val, string $fallback = ''): string
+    {
+        if (is_string($val)) {
+            return $val;
+        }
+        if (is_int($val) || is_float($val) || is_bool($val)) {
+            return (string) $val;
+        }
+        return $fallback;
+    }
+
+    private function coerceBodyString(mixed $val): string
+    {
+        if (is_string($val)) {
+            return $val;
+        }
+        if (is_int($val) || is_float($val) || is_bool($val)) {
+            return (string) $val;
+        }
+        if (is_array($val)) {
+            $enc = json_encode($val, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+            return $enc !== false ? $enc : '';
+        }
+        return '';
     }
 
     private function atomicWriteJson(string $targetPath, array $data): void

@@ -232,7 +232,7 @@ $hookUrl = $hookExists ? ($baseUrl . '/hook/' . $initialHook['id']) : '';
                                 </span>
                             </div>
                             <p class="mt-1 text-xs text-app-muted">
-                                Copy your unique receiver URL above and send any HTTP request (`POST`, `GET`, `PUT`, `PATCH`, `DELETE`). It will appear here automatically.
+                                Copy your unique receiver URL above and send any HTTP request (POST, GET, PUT, PATCH, DELETE). It will appear here automatically.
                             </p>
                         </div>
                     </div>
@@ -328,6 +328,9 @@ $hookUrl = $hookExists ? ($baseUrl . '/hook/' . $initialHook['id']) : '';
                                 <button type="button" data-detail-tab="query" class="detail-tab-btn border-b-2 border-transparent px-3.5 py-3 text-xs font-medium text-app-muted hover:text-app-text whitespace-nowrap">
                                     Query Params <span id="detailQueryCount" class="ml-1 rounded bg-slate-200/70 dark:bg-white/10 px-1.5 py-0.5 font-mono text-[10px]">0</span>
                                 </button>
+                                <button type="button" data-detail-tab="raw" class="detail-tab-btn border-b-2 border-transparent px-3.5 py-3 text-xs font-medium text-app-muted hover:text-app-text whitespace-nowrap">
+                                    Raw Summary
+                                </button>
                             </div>
                             <div class="flex items-center gap-2 py-2">
                                 <label class="flex items-center gap-1.5 text-[11px] text-app-muted cursor-pointer select-none">
@@ -373,6 +376,13 @@ $hookUrl = $hookExists ? ($baseUrl . '/hook/' . $initialHook['id']) : '';
                                 </div>
                                 <div id="queryTable" class="hidden glass-subtle overflow-hidden divide-y divide-slate-200/70 dark:divide-white/10 text-xs"></div>
                             </div>
+
+                            <!-- Raw HTTP Summary Panel -->
+                            <div id="detailSubPanel-raw" class="hidden">
+                                <div class="code-viewer-box max-h-[52vh]">
+                                    <pre class="code-body-pre text-xs text-slate-200"><code id="rawHttpSummaryCode"></code></pre>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -384,7 +394,7 @@ $hookUrl = $hookExists ? ($baseUrl . '/hook/' . $initialHook['id']) : '';
                     <div class="glass-card p-6">
                         <h2 class="text-base font-bold text-app-text">Receiver Endpoint &amp; Subpaths</h2>
                         <p class="mt-1 text-xs text-app-muted">
-                            Your UUIDv4 endpoint accepts any HTTP method (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) and optional subpaths (e.g. <code class="font-mono text-primary dark:text-blue-400">/hook/<?= htmlspecialchars($initialHook['id'], ENT_QUOTES, 'UTF-8') ?>/stripe/webhook</code>).
+                            Your UUIDv4 endpoint accepts any HTTP method (GET, POST, PUT, PATCH, DELETE) and optional subpaths (e.g. <code class="font-mono text-primary dark:text-blue-400">/hook/<?= htmlspecialchars($initialHook['id'], ENT_QUOTES, 'UTF-8') ?>/stripe/webhook</code>).
                         </p>
 
                         <div class="mt-5 space-y-4">

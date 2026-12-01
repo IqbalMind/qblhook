@@ -126,6 +126,34 @@ try {
     assert($store->deleteHook('../../etc') === false);
     assert($store->getRequest($hid, '../meta') === null);
 
+    // 6. Non-scalar JSON inputs (arrays/objects) must not emit PHP warnings
+    $prevHandler = set_error_handler(static function (int $errno, string $errstr): bool {
+        throw new \RuntimeException("PHP warning emitted: $errstr");
+    });
+    try {
+        $scalarSafeHook = $store->createHook([
+            'label' => ['array', 'label'],
+            'max_daily' => ['not-num'],
+            'content_type' => ['bad'],
+            'body' => ['nested' => 'json_object'],
+        ]);
+        assert(qbl_is_uuid4($scalarSafeHook['id']) === true);
+        assert($scalarSafeHook['label'] === '', 'Array label should coerce safely to empty string');
+        assert(str_contains($scalarSafeHook['response']['body'], '"nested"'), 'Array body should JSON-encode cleanly');
+    } finally {
+        restore_error_handler();
+    }
+
+    // 7. Same-millisecond burst requests must not be dropped by incremental afterMs polling
+    $burstHook = $store->createHook(['label' => 'Burst', 'max_daily' => 10]);
+    $bhid = $burstHook['id'];
+    $b1 = $store->recordIncomingRequest($bhid, ['method' => 'POST', 'full_uri' => "/hook/$bhid/1", 'body_raw' => '1']);
+    $b2 = $store->recordIncomingRequest($bhid, ['method' => 'POST', 'full_uri' => "/hook/$bhid/2", 'body_raw' => '2']);
+    $afterCursor = (int) $b1['request']['timestamp_ms'];
+    $polled = $store->listRequests($bhid, 100, $afterCursor);
+    $polledIds = array_column($polled, 'id');
+    assert(in_array($b2['request']['id'], $polledIds, true), 'Second burst request in same ms must be returned by ?after= cursor');
+
     // Creation IP rate limit
     for ($i = 0; $i < 3; $i++) {
         assert($store->checkCreationRateLimit('198.51.100.7', 3) === true);

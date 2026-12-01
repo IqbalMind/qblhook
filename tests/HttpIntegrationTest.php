@@ -101,13 +101,31 @@ try {
     assert(str_ends_with($created['inspect_url'], "/inspect/$hookId"), 'Clean inspect_url expected');
     assert(str_ends_with($created['hook_url'], "/hook/$hookId"), 'Clean hook_url expected');
 
-    // 2. Public .json and /data lockdown (Review Focus #1)
+    // 2. Public .json and /data lockdown + malformed triple-slash / encoded-slash / traversal probes
     $metaProbe = httpReq('GET', "$baseUrl/data/hooks/$hookId/meta.json");
     assert($metaProbe['status'] === 403, 'Direct .json inside /data must return 403, got ' . $metaProbe['status']);
+    $tripleSlashProbe = httpReq('GET', "$baseUrl///data/hooks/$hookId/meta.json");
+    assert($tripleSlashProbe['status'] === 403, 'Triple-slash ///data/.../meta.json must return 403, got ' . $tripleSlashProbe['status']);
+    $encodedSlashProbe = httpReq('GET', "$baseUrl/%2fdata/index.php");
+    assert($encodedSlashProbe['status'] === 403, 'Encoded slash /%2fdata must return 403, got ' . $encodedSlashProbe['status']);
+    $traversalProbe = httpReq('GET', "$baseUrl/api/hooks/..%5c..%5cetc/passwd");
+    assert($traversalProbe['status'] === 403 || $traversalProbe['status'] === 400, 'Traversal probe must return 403/400, got ' . $traversalProbe['status']);
+    $invalidUuidProbe = httpReq('GET', "$baseUrl/api/hooks/not-a-uuid4");
+    assert($invalidUuidProbe['status'] === 400, 'Non-UUIDv4 API lookup must return 400');
     $anyJsonProbe = httpReq('GET', "$baseUrl/anything.json");
     assert($anyJsonProbe['status'] === 403, 'Any .json URL must return 403, got ' . $anyJsonProbe['status']);
     $srcProbe = httpReq('GET', "$baseUrl/src/bootstrap.php");
     assert($srcProbe['status'] === 403, '/src must return 403, got ' . $srcProbe['status']);
+
+    // Open-redirect protection on encoded protocol-relative .php URLs
+    $openRedirProbe = httpReq('GET', "$baseUrl/%2fevil.com/foo.php");
+    $loc = $openRedirProbe['headers']['location'] ?? '';
+    assert(!str_starts_with($loc, '//'), "Protocol-relative open redirect must never occur, got Location: $loc");
+
+    // Management API must NOT reflect arbitrary Origin with Access-Control-Allow-Credentials: true
+    $corsApiProbe = httpReq('GET', "$baseUrl/api/hooks/$hookId", null, ['Origin: https://evil.example']);
+    assert(!isset($corsApiProbe['headers']['access-control-allow-credentials']), 'API must not allow cross-origin credentials');
+    assert(($corsApiProbe['headers']['access-control-allow-origin'] ?? '') !== 'https://evil.example', 'API must not reflect untrusted Origin');
 
     // 3. Direct /index.php strips extension via 301 redirect
     $redir = httpReq('GET', "$baseUrl/index.php");
@@ -149,20 +167,39 @@ try {
     assert($inspectData['requests'][1]['subpath'] === '/payment');
     assert(($inspectData['requests'][1]['query']['order'] ?? '') === '99');
 
+    // Clear history over HTTP preserves daily quota (Review Focus #2)
+    $clearRes = httpReq('POST', "$baseUrl/api/hooks/$hookId/clear");
+    assert($clearRes['status'] === 200);
+    $wAfterClear = httpReq('POST', "$baseUrl/hook/$hookId", '{}', ['Content-Type: application/json']);
+    assert($wAfterClear['status'] === 429, 'POST /clear must NOT reset daily quota over HTTP');
+
     // 7. Update settings with header-injection attempt & higher daily limit (Review Focus #5)
     $upd = httpReq('POST', "$baseUrl/api/hooks/$hookId/settings", json_encode([
         'label' => 'Order Hook v2',
-        'max_daily' => 3,
+        'max_daily' => 5,
         'status_code' => 201,
         'content_type' => "text/plain\r\nX-Injected: yes",
         'body' => 'Created OK',
     ]), ['Content-Type: application/json']);
     assert($upd['status'] === 200);
 
-    $w4 = httpReq('POST', "$baseUrl/hook/$hookId", 'after-limit-bump');
+    // Non-scalar JSON input over HTTP must not break JSON response with PHP warnings
+    $badScalarRes = httpReq('POST', "$baseUrl/api/hooks", '{"label":["arr"],"body":{"nested":1},"max_daily":5}', ['Content-Type: application/json']);
+    assert($badScalarRes['status'] === 201);
+    assert(is_array(json_decode($badScalarRes['body'], true)), 'API output must remain valid JSON on array inputs');
+
+    // Direct non-preflight OPTIONS & binary non-UTF8 payload over HTTP
+    $directOpts = httpReq('OPTIONS', "$baseUrl/hook/$hookId/direct-opt");
+    assert($directOpts['status'] === 201, 'Direct non-preflight OPTIONS must be captured');
+
+    $w4 = httpReq('POST', "$baseUrl/hook/$hookId", "\xFF\xFEbinary-payload");
     assert($w4['status'] === 201, 'Updated status_code 201 expected, got ' . $w4['status']);
     assert($w4['body'] === 'Created OK');
     assert(!isset($w4['headers']['x-injected']), 'CRLF header injection must be stripped');
+
+    // Raw Summary tab present in Inspector HTML
+    $inspectCheck = httpReq('GET', "$baseUrl/inspect/$hookId");
+    assert(str_contains($inspectCheck['body'], 'data-detail-tab="raw"'), 'Inspector must include Raw Summary detail tab');
 
     // Clean HTML routes return 200 and include CordDrop design tokens + QBL favicon + UUIDv4 config
     $landingHtml = httpReq('GET', "$baseUrl/");
