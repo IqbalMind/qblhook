@@ -27,23 +27,36 @@ $baseUrl = qbl_base_url();
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-base font-bold tracking-tight text-app-text">QBLHook</span>
-                        <span class="rounded-md bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary dark:text-blue-400">UUIDv4</span>
+                        <span class="rounded-md bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary dark:text-blue-400">OPEN SOURCE</span>
                     </div>
-                    <p class="text-[11px] text-app-muted leading-none mt-0.5">Webhook Receiver &amp; Live Inspector</p>
+                    <p class="text-[11px] text-app-muted leading-none mt-0.5">Self-Hosted Webhook Testing Platform</p>
                 </div>
             </a>
 
-            <!-- Theme Segmented Control (Light / Dark / System) -->
-            <div class="glass-subtle flex items-center gap-0.5 p-1" role="group" aria-label="Theme Mode">
-                <button type="button" data-theme-btn="light" class="theme-switch-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-app-muted transition-all hover:text-app-text" title="Light Mode">
-                    <i class="fa-solid fa-sun mr-1"></i><span class="hidden sm:inline">Light</span>
-                </button>
-                <button type="button" data-theme-btn="dark" class="theme-switch-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-app-muted transition-all hover:text-app-text" title="Dark Mode">
-                    <i class="fa-solid fa-moon mr-1"></i><span class="hidden sm:inline">Dark</span>
-                </button>
-                <button type="button" data-theme-btn="system" class="theme-switch-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-app-muted transition-all hover:text-app-text" title="System Preference">
-                    <i class="fa-solid fa-desktop mr-1"></i><span class="hidden sm:inline">Auto</span>
-                </button>
+            <div class="flex items-center gap-2.5">
+                <a
+                    href="https://github.com/iqbalmind/qblhook"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+                    title="View QBLHook on GitHub"
+                >
+                    <i class="fa-brands fa-github text-sm"></i>
+                    <span>GitHub</span>
+                </a>
+
+                <!-- Theme Segmented Control (Light / Dark / System) -->
+                <div class="glass-subtle flex items-center gap-0.5 p-1" role="group" aria-label="Theme Mode">
+                    <button type="button" data-theme-btn="light" class="theme-switch-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-app-muted transition-all hover:text-app-text" title="Light Mode">
+                        <i class="fa-solid fa-sun mr-1"></i><span class="hidden sm:inline">Light</span>
+                    </button>
+                    <button type="button" data-theme-btn="dark" class="theme-switch-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-app-muted transition-all hover:text-app-text" title="Dark Mode">
+                        <i class="fa-solid fa-moon mr-1"></i><span class="hidden sm:inline">Dark</span>
+                    </button>
+                    <button type="button" data-theme-btn="system" class="theme-switch-btn rounded-lg px-2.5 py-1.5 text-xs font-medium text-app-muted transition-all hover:text-app-text" title="System Preference">
+                        <i class="fa-solid fa-desktop mr-1"></i><span class="hidden sm:inline">Auto</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -71,16 +84,16 @@ $baseUrl = qbl_base_url();
             <div class="lg:col-span-5 lg:pt-2">
                 <div class="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-primary dark:text-blue-400">
                     <span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
-                    Instant No-Signup Webhook Sandbox
+                    Open-Source Webhook Testing Platform · MIT
                 </div>
 
                 <h1 class="mt-4 text-3xl font-bold tracking-tight text-app-text sm:text-4xl leading-[1.15]">
                     Your webhooks.<br>
-                    <span class="bg-gradient-to-r from-blue-500 to-sky-400 bg-clip-text text-transparent">One clean connection.</span>
+                    <span class="bg-gradient-to-r from-blue-500 to-sky-400 bg-clip-text text-transparent">On infrastructure you own.</span>
                 </h1>
 
                 <p class="mt-3.5 text-sm leading-relaxed text-app-muted">
-                    Generate a unique UUIDv4 endpoint with a custom daily request cap, open the live inspector, and copy your clean receiver URL to capture headers, query strings, and payloads in real time.
+                    Test, capture, and inspect live HTTP webhooks without third-party sandboxes getting blocked by corporate firewalls. Spin up a private UUIDv4 receiver here — or self-host QBLHook on your own domain in 30 seconds.
                 </p>
 
                 <!-- CordDrop Checklist Card Pattern -->
@@ -258,6 +271,53 @@ $baseUrl = qbl_base_url();
             </div>
             <div id="recentHooksGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
         </section>
+
+        <!-- Why Self-Host QBLHook Pillars -->
+        <section class="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3 animate-tahoe-enter">
+            <div class="glass-card p-5">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary dark:text-blue-400">
+                    <i class="fa-solid fa-server text-sm"></i>
+                </div>
+                <h3 class="mt-3.5 text-sm font-bold text-app-text">Bypass Egress Blocks</h3>
+                <p class="mt-1 text-xs leading-relaxed text-app-muted">
+                    Drop QBLHook onto your own staging server, internal VPC, or whitelisted domain when corporate firewalls block public webhook bins.
+                </p>
+            </div>
+
+            <div class="glass-card p-5">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary dark:text-blue-400">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <h3 class="mt-3.5 text-sm font-bold text-app-text">Locked File-Based NoSQL</h3>
+                <p class="mt-1 text-xs leading-relaxed text-app-muted">
+                    Zero external DB setup. Payloads are stored as sharded UUIDv4 documents on disk with strict <code class="font-mono">403</code> lockdown on all <code class="font-mono">.json</code> paths.
+                </p>
+            </div>
+
+            <div class="glass-card p-5">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 text-primary dark:text-blue-400">
+                    <i class="fa-solid fa-gauge-high text-sm"></i>
+                </div>
+                <h3 class="mt-3.5 text-sm font-bold text-app-text">Daily Quota Guardrails</h3>
+                <p class="mt-1 text-xs leading-relaxed text-app-muted">
+                    Atomic <code class="font-mono">flock</code> rate protection (<code class="font-mono">1–100/day</code> per endpoint) keeps both shared sandboxes and self-hosted servers safe from runaway loops.
+                </p>
+            </div>
+        </section>
+
+        <!-- Open Source Footer -->
+        <footer class="mt-12 border-t border-slate-200/70 pt-6 pb-4 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-app-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-semibold text-app-text">QBLHook</span>
+                <span>·</span>
+                <span>Open-Source Webhook Testing Platform (MIT License)</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/iqbalmind/qblhook" target="_blank" rel="noopener noreferrer" class="hover:text-app-text transition-colors">
+                    <i class="fa-brands fa-github mr-1"></i>Self-Host on GitHub
+                </a>
+            </div>
+        </footer>
 
     </main>
 

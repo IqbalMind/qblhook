@@ -86,6 +86,10 @@ $hookUrl = $hookExists ? ($baseUrl . '/hook/' . $initialHook['id']) : '';
                     <i class="fa-solid fa-sliders w-4 text-center"></i>
                     <span class="flex-1">Response &amp; Quota</span>
                 </button>
+                <button type="button" data-nav-tab="about" class="nav-pill-btn flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-app-text/85 transition-all hover:bg-slate-200/60 dark:hover:bg-white/10">
+                    <i class="fa-solid fa-circle-info w-4 text-center"></i>
+                    <span class="flex-1">About QBLHook</span>
+                </button>
             </nav>
 
             <!-- Live Captured Requests Stream in Sidebar -->
@@ -532,6 +536,68 @@ $response = curl_exec($ch);</code></pre>
                             <button type="button" id="dangerDeleteHookBtn" class="pill-btn border-red-500/35 px-4 py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10">
                                 <i class="fa-regular fa-trash-can mr-1.5"></i> Delete Endpoint Permanently
                             </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 4: About & Self-Hosting Tab (CordDrop Style) -->
+            <section id="tabPanel-about" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+                <div class="mx-auto max-w-2xl space-y-5 animate-tahoe-enter">
+                    <div class="glass-card p-6 sm:p-7">
+                        <div class="flex items-center gap-3.5">
+                            <img
+                                src="https://code.iqbalmind.id/uploads/favicon-qbl/favicon-96x96.png"
+                                alt="QBLHook"
+                                class="h-12 w-12 rounded-2xl object-contain shadow-md ring-1 ring-black/5 dark:ring-white/15"
+                            >
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="text-lg font-bold text-app-text">QBLHook</h2>
+                                    <span class="rounded-md bg-primary/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary dark:text-blue-400">MIT OPEN SOURCE</span>
+                                </div>
+                                <p class="text-xs text-app-muted mt-0.5">Self-Hosted Webhook Testing &amp; Live Inspection Platform</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-xs sm:text-sm leading-relaxed text-app-muted">
+                            QBLHook is an open-source, zero-dependency native PHP webhook sandbox designed so engineering and QA teams can inspect live HTTP webhooks on their own whitelisted domains, staging servers, or local machines whenever public webhook bins are blocked by egress firewalls.
+                        </p>
+
+                        <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+                            <div class="glass-subtle p-3.5">
+                                <div class="font-semibold text-app-text">Zero External Infrastructure</div>
+                                <div class="mt-1 text-app-muted">Pure PHP 8+ with sharded file-based NoSQL storage and atomic <code class="font-mono">flock</code> daily quotas.</div>
+                            </div>
+                            <div class="glass-subtle p-3.5">
+                                <div class="font-semibold text-app-text">Private by Default</div>
+                                <div class="mt-1 text-app-muted">UUIDv4 capability endpoints with strict <code class="font-mono">403 Forbidden</code> protection on all <code class="font-mono">.json</code> storage files.</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-app-text">Self-Host in 30 Seconds</span>
+                                <button type="button" data-copy-target="snippetSelfHost" class="copy-snippet-btn text-xs font-semibold text-primary dark:text-blue-400 hover:underline">Copy</button>
+                            </div>
+                            <div class="code-viewer-box">
+                                <pre class="code-body-pre text-xs text-slate-200"><code id="snippetSelfHost">git clone https://github.com/iqbalmind/qblhook.git
+cd qblhook
+php -S 127.0.0.1:8090 router.php</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/75 pt-4 dark:border-white/10">
+                            <span class="text-xs text-app-muted">Crafted by <strong class="text-app-text">@iqbalmind</strong></span>
+                            <a
+                                href="https://github.com/iqbalmind/qblhook"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="glow-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
+                            >
+                                <i class="fa-brands fa-github"></i>
+                                <span>Star &amp; Fork on GitHub</span>
+                            </a>
                         </div>
                     </div>
                 </div>

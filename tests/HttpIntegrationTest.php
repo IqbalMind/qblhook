@@ -201,18 +201,24 @@ try {
     $inspectCheck = httpReq('GET', "$baseUrl/inspect/$hookId");
     assert(str_contains($inspectCheck['body'], 'data-detail-tab="raw"'), 'Inspector must include Raw Summary detail tab');
 
-    // Clean HTML routes return 200 and include CordDrop design tokens + QBL favicon + UUIDv4 config
+    // Clean HTML routes return 200 and include CordDrop design tokens + QBL favicon + UUIDv4 config + Open-Source branding
+    $readmeProbe = httpReq('GET', "$baseUrl/README.md");
+    assert($readmeProbe['status'] === 403, 'Direct /README.md HTTP request must return 403');
+    assert(is_file($rootDir . '/README.md') && is_file($rootDir . '/LICENSE'), 'Open-source README.md and LICENSE must exist');
+
     $landingHtml = httpReq('GET', "$baseUrl/");
     assert($landingHtml['status'] === 200);
     assert(str_contains($landingHtml['body'], 'code.iqbalmind.id/uploads/favicon-qbl/favicon-96x96.png'), 'Landing must reference QBL favicon');
     assert(str_contains($landingHtml['body'], 'corddrop-canvas'), 'Landing must use CordDrop canvas class');
     assert(str_contains($landingHtml['body'], 'max="100"'), 'Landing must enforce max="100" daily request input');
+    assert(str_contains($landingHtml['body'], 'github.com/iqbalmind/qblhook'), 'Landing must link to GitHub open-source repo');
 
     $inspectHtml = httpReq('GET', "$baseUrl/inspect/$hookId");
     assert($inspectHtml['status'] === 200);
     assert(str_contains($inspectHtml['body'], 'glass-sidebar'), 'Inspector must render CordDrop glass-sidebar');
     assert(str_contains($inspectHtml['body'], $hookId), 'Inspector must bootstrap UUIDv4 hookId');
     assert(str_contains($inspectHtml['body'], 'QBLHOOK_CONFIG'), 'Inspector must expose QBLHOOK_CONFIG');
+    assert(str_contains($inspectHtml['body'], 'data-nav-tab="about"'), 'Inspector must include CordDrop About tab');
 
     echo "HttpIntegrationTest OK\n";
 } finally {

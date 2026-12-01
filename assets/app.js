@@ -315,10 +315,10 @@
         });
         backdrop?.addEventListener('click', closeMobileDrawer);
 
-        // Navigation Tabs (Requests / Connection / Settings)
+        // Navigation Tabs (Requests / Connection / Settings / About)
         function switchNavTab(tabName) {
             activeNavTab = tabName;
-            ['requests', 'connection', 'settings'].forEach((t) => {
+            ['requests', 'connection', 'settings', 'about'].forEach((t) => {
                 const panel = document.getElementById(`tabPanel-${t}`);
                 if (panel) panel.classList.toggle('hidden', t !== tabName);
             });
