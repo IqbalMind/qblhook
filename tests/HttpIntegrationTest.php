@@ -164,11 +164,18 @@ try {
     assert($w4['body'] === 'Created OK');
     assert(!isset($w4['headers']['x-injected']), 'CRLF header injection must be stripped');
 
-    // Clean HTML routes return 200
+    // Clean HTML routes return 200 and include CordDrop design tokens + QBL favicon + UUIDv4 config
     $landingHtml = httpReq('GET', "$baseUrl/");
     assert($landingHtml['status'] === 200);
+    assert(str_contains($landingHtml['body'], 'code.iqbalmind.id/uploads/favicon-qbl/favicon-96x96.png'), 'Landing must reference QBL favicon');
+    assert(str_contains($landingHtml['body'], 'corddrop-canvas'), 'Landing must use CordDrop canvas class');
+    assert(str_contains($landingHtml['body'], 'max="100"'), 'Landing must enforce max="100" daily request input');
+
     $inspectHtml = httpReq('GET', "$baseUrl/inspect/$hookId");
     assert($inspectHtml['status'] === 200);
+    assert(str_contains($inspectHtml['body'], 'glass-sidebar'), 'Inspector must render CordDrop glass-sidebar');
+    assert(str_contains($inspectHtml['body'], $hookId), 'Inspector must bootstrap UUIDv4 hookId');
+    assert(str_contains($inspectHtml['body'], 'QBLHOOK_CONFIG'), 'Inspector must expose QBLHOOK_CONFIG');
 
     echo "HttpIntegrationTest OK\n";
 } finally {
