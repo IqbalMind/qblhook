@@ -45,7 +45,7 @@ Public webhook bins (`webhook.site`, `requestbin`, shared tunnels) routinely run
 ### Option 1: Local PHP Built-In Server
 
 ```bash
-git clone https://github.com/iqbalmind/qblhook.git
+git clone https://github.com/IqbalMind/qblhook.git
 cd qblhook
 php -S 127.0.0.1:8090 router.php
 ```
@@ -152,4 +152,4 @@ php -d zend.assertions=1 -d assert.exception=1 tests/HttpIntegrationTest.php
 
 ## License
 
-Released under the [MIT License](LICENSE) by [@iqbalmind](https://github.com/iqbalmind).
+Released under the [MIT License](LICENSE) by [@iqbalmind](https://github.com/IqbalMind).

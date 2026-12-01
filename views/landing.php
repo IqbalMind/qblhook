@@ -35,7 +35,7 @@ $baseUrl = qbl_base_url();
 
             <div class="flex items-center gap-2.5">
                 <a
-                    href="https://github.com/iqbalmind/qblhook"
+                    href="https://github.com/IqbalMind/qblhook"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="pill-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
@@ -313,7 +313,7 @@ $baseUrl = qbl_base_url();
                 <span>Open-Source Webhook Testing Platform (MIT License)</span>
             </div>
             <div class="flex items-center gap-4">
-                <a href="https://github.com/iqbalmind/qblhook" target="_blank" rel="noopener noreferrer" class="hover:text-app-text transition-colors">
+                <a href="https://github.com/IqbalMind/qblhook" target="_blank" rel="noopener noreferrer" class="hover:text-app-text transition-colors">
                     <i class="fa-brands fa-github mr-1"></i>Self-Host on GitHub
                 </a>
             </div>

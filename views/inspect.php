@@ -581,7 +581,7 @@ $response = curl_exec($ch);</code></pre>
                                 <button type="button" data-copy-target="snippetSelfHost" class="copy-snippet-btn text-xs font-semibold text-primary dark:text-blue-400 hover:underline">Copy</button>
                             </div>
                             <div class="code-viewer-box">
-                                <pre class="code-body-pre text-xs text-slate-200"><code id="snippetSelfHost">git clone https://github.com/iqbalmind/qblhook.git
+                                <pre class="code-body-pre text-xs text-slate-200"><code id="snippetSelfHost">git clone https://github.com/IqbalMind/qblhook.git
 cd qblhook
 php -S 127.0.0.1:8090 router.php</code></pre>
                             </div>
@@ -590,7 +590,7 @@ php -S 127.0.0.1:8090 router.php</code></pre>
                         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/75 pt-4 dark:border-white/10">
                             <span class="text-xs text-app-muted">Crafted by <strong class="text-app-text">@iqbalmind</strong></span>
                             <a
-                                href="https://github.com/iqbalmind/qblhook"
+                                href="https://github.com/IqbalMind/qblhook"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="glow-btn inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"

@@ -211,7 +211,7 @@ try {
     assert(str_contains($landingHtml['body'], 'code.iqbalmind.id/uploads/favicon-qbl/favicon-96x96.png'), 'Landing must reference QBL favicon');
     assert(str_contains($landingHtml['body'], 'corddrop-canvas'), 'Landing must use CordDrop canvas class');
     assert(str_contains($landingHtml['body'], 'max="100"'), 'Landing must enforce max="100" daily request input');
-    assert(str_contains($landingHtml['body'], 'github.com/iqbalmind/qblhook'), 'Landing must link to GitHub open-source repo');
+    assert(stripos($landingHtml['body'], 'github.com/IqbalMind/qblhook') !== false, 'Landing must link to GitHub open-source repo');
 
     $inspectHtml = httpReq('GET', "$baseUrl/inspect/$hookId");
     assert($inspectHtml['status'] === 200);
