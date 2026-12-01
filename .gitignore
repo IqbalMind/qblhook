@@ -1,0 +1,5 @@
+/data/hooks/
+/data/.ratelimits/
+/.superpowers/
+.DS_Store
+*.log
